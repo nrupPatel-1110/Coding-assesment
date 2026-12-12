@@ -98,10 +98,6 @@ The overlay is a small custom canvas layer (`frontend/src/map/RiskHeatLayer.ts`)
 
 Errors come back as `{"error": "...", "details": {...}}` with 400 for bad input, 422 for an unknown or ambiguous place, 429 when rate limited, and 502 when routing or weather is unavailable.
 
-## Deploying
-
-`render.yaml` is a Render blueprint for a free Docker web service. Push the repo to GitHub, create a Blueprint from it in Render, and set `DJANGO_ALLOWED_HOSTS` to the hostname Render gives you. Any host that runs Docker works the same way. Settings are listed in `.env.example`. Free Render instances sleep when idle, so the first request after a quiet period is slow.
-
 ## Things worth knowing
 
 - **Routing quality.** OSRM's public server is a demo for light use, and it has no truck profile. There are no height, weight or hazmat restrictions, no traffic, and no driver rest breaks. For real use I would self-host OSRM or move `osrm.py` to a truck-aware provider. The rest of the app only needs the `RoutePath` it returns.
