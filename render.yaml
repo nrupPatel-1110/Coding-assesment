@@ -1,0 +1,14 @@
+# Render Blueprint: one Docker web service serving the API and the React build.
+services:
+  - type: web
+    name: truck-weather-router
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: HTTP_USER_AGENT
+        value: truck-weather-router/1.0 (replace-with-your-contact)
