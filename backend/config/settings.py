@@ -39,7 +39,9 @@ DATABASES: dict = {}
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 if not DEBUG:
     SECURE_CONTENT_TYPE_NOSNIFF = True
-    SECURE_REFERRER_POLICY = "same-origin"
+    # OSM's public tile service requires a Referer header. Send only this site's
+    # origin on cross-origin requests, rather than suppressing Referer entirely.
+    SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 
 USE_TZ = True
 TIME_ZONE = "UTC"
